@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis - Mind Garden</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Analysis Form */
+        .analysis-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .form-select option {
+            background: #2d3748;
+            color: white;
+        }
+
+        .translation-info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            display: none;
+        }
+
+        .translation-info.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .translation-text {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(72, 187, 120, 0.3);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(72, 187, 120, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Results Section */
+        .results-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .results-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .final-result {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        /* Audio-specific Enhancements */
+        .audio-section,
+        .upload-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .audio-section:hover,
+        .upload-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .audio-section h2,
+        .upload-section h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Recording controls */
+        .recording-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .record-btn {
+            width: 82px;
+            height: 82px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f56565, #e53e3e);
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 12px 24px rgba(229, 62, 62, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .record-btn::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(245, 101, 101, 0.5), rgba(229, 62, 62, 0.5));
+            filter: blur(10px);
+            z-index: -1;
+            animation: pulse 2s infinite;
+            opacity: 0.7;
+        }
+
+        .record-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 16px 32px rgba(229, 62, 62, 0.45);
+        }
+
+        .record-btn.recording {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+        }
+
+        .stop-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.9rem 1.6rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .stop-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .stop-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .recording-status {
+            text-align: center;
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .recording-time {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+        }
+
+        /* Visualization */
+        .audio-visualization {
+            width: 100%;
+            height: 120px;
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .audio-wave {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 10px;
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: height 0.1s ease;
+        }
+
+        /* Upload */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            margin-bottom: 1.25rem;
+        }
+
+        .upload-area:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 0.75rem;
+            transition: transform 0.25s ease;
+        }
+
+        .upload-area:hover .upload-icon {
+            transform: translateY(-4px);
+        }
+
+        .upload-text {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .upload-hint {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .file-input { display: none; }
+
+        /* Analyze Button */
+        .analyze-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(56, 161, 105, 0.35);
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(56, 161, 105, 0.45);
+        }
+
+        .analyze-btn:disabled {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Error Section */
+        .error-section {
+            background: rgba(229, 62, 62, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 62, 62, 0.25);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .error-title {
+            color: #fc8181;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .error-item {
+            background: rgba(229, 62, 62, 0.12);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .error-label { color: #fc8181; font-weight: 600; margin-bottom: 0.4rem; }
+        .error-value { color: rgba(255, 255, 255, 0.85); font-size: 0.98rem; }
+        .error-value code { background: rgba(0,0,0,0.25); padding: 0.2rem 0.4rem; border-radius: 4px; }
+        .error-value ul { margin: 0; padding-left: 1.2rem; }
+        .error-value li { margin-bottom: 0.3rem; }
+
+        @keyframes pulse {
+            0% { transform: scale(0.98); opacity: 0.7; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.98); opacity: 0.7; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .analysis-form {
+                padding: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .main-container {
+                padding: 100px 1rem 2rem;
+            }
+
+            .recording-controls {
+                flex-direction: column;
+            }
+
+            .audio-visualization {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-brain"></i>
+                Mind Garden
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/therapeutic-game">Games</a></li>
+                <li><a href="/text-input">Text Analysis</a></li>
+                <li><a href="/audio-input" class="active">Audio Analysis</a></li>
+                <li><a href="/questionnaire">Assessment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <h1 class="page-title">🎤 Audio Analysis</h1>
+        <p class="page-subtitle">Record your voice or upload an audio file. Our AI will analyze your speech patterns to understand your emotional state.</p>
+
+        <!-- Audio Recording Section -->
+        <div class="audio-section">
+            <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Record Audio</h2>
+            
+            <div class="recording-controls">
+                <button id="recordBtn" class="record-btn" onclick="toggleRecording()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="stopBtn" class="stop-btn" onclick="stopRecording()" disabled>
+                    <i class="fas fa-stop"></i> Stop Recording
+                </button>
+            </div>
+
+            <div class="recording-status" id="recordingStatus">
+                Click the microphone to start recording
+            </div>
+
+            <div class="recording-time" id="recordingTime">00:00</div>
+
+            <div class="audio-visualization">
+                <div class="audio-wave" id="audioWave">
+                    <!-- Wave bars will be generated here -->
+                </div>
+            </div>
+
+            <button id="analyzeRecordedBtn" class="analyze-btn" onclick="analyzeRecordedAudio()" disabled>
+                <i class="fas fa-brain"></i> Analyze Recorded Audio
+            </button>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="upload-section">
+            <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Or Upload Audio File</h2>
+            
+            <div class="upload-area" onclick="document.getElementById('audioFile').click()">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">Click to upload audio file</div>
+                <div class="upload-hint">All audio formats are supported (max 10MB)<br><small>MP3, WAV, OGG, M4A, FLAC, WebM, etc.</small></div>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 1rem; margin-top: 1rem; border-left: 4px solid #48bb78;">
+                <div style="color: white; font-weight: 600; margin-bottom: 0.5rem;">
+                    <i class="fas fa-info-circle"></i> Audio Processing & Storage
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                    Your audio will be automatically converted and stored in high-quality WAV format (44.1kHz stereo). 
+                    This ensures compatibility and preserves audio quality for future analysis.
+                </div>
+            </div>
+
+            <input type="file" id="audioFile" class="file-input" accept="audio/*" onchange="handleFileUpload(event)">
+            
+            <button id="analyzeUploadedBtn" class="analyze-btn" onclick="analyzeUploadedAudio()" disabled>
+                <i class="fas fa-brain"></i> Analyze Uploaded Audio
+            </button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p style="color: white;">Analyzing your audio with AI...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <h2 class="results-title">Analysis Results</h2>
+            <div id="resultsContent"></div>
+        </div>
+
+        <!-- Error Section -->
+        <div id="errorSection" class="error-section">
+            <h2 class="error-title">Analysis Error</h2>
+            <div id="errorContent"></div>
+        </div>
+    </main>
+
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        let recordingStartTime;
+        let recordingInterval;
+        let audioContext;
+        let analyser;
+        let microphone;
+        let waveBars = [];
+
+        // Initialize audio visualization
+        function initAudioVisualization() {
+            const waveContainer = document.getElementById('audioWave');
+            waveContainer.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'wave-bar';
+                bar.style.height = '20px';
+                waveContainer.appendChild(bar);
+                waveBars.push(bar);
+            }
+        }
+
+        // Update wave visualization
+        function updateWaveVisualization() {
+            if (!analyser) return;
+            
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            analyser.getByteFrequencyData(dataArray);
+            
+            for (let i = 0; i < waveBars.length; i++) {
+                const value = dataArray[i * 2] || 0;
+                const height = Math.max(5, (value / 255) * 80);
+                waveBars[i].style.height = height + 'px';
+            }
+            
+            requestAnimationFrame(updateWaveVisualization);
+        }
+
+        // Toggle recording
+        async function toggleRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                stopRecording();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // Initialize audio context for visualization
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+                microphone.connect(analyser);
+                
+                // Configure MediaRecorder with supported format
+                const options = {};
+                
+                // Try different formats in order of preference
+                const formats = [
+                    'audio/webm;codecs=opus',
+                    'audio/webm',
+                    'audio/mp4',
+                    'audio/ogg;codecs=opus',
+                    'audio/ogg'
+                ];
+                
+                for (const format of formats) {
+                    if (MediaRecorder.isTypeSupported(format)) {
+                        options.mimeType = format;
+                        console.log('Using audio format:', format);
+                        break;
+                    }
+                }
+                
+                if (!options.mimeType) {
+                    console.log('No specific format supported, using default');
+                }
+                
+                mediaRecorder = new MediaRecorder(stream, options);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    // Create blob with the recorded format
+                    const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    window.recordedAudioBlob = audioBlob;
+                    document.getElementById('analyzeRecordedBtn').disabled = false;
+                    console.log('Audio recorded successfully:', audioBlob.type, audioBlob.size + ' bytes');
+                };
+
+                mediaRecorder.start();
+                recordingStartTime = Date.now();
+                startRecordingTimer();
+                
+                document.getElementById('recordBtn').classList.add('recording');
+                document.getElementById('recordBtn').innerHTML = '<i class="fas fa-stop"></i>';
+                document.getElementById('stopBtn').disabled = false;
+                document.getElementById('recordingStatus').textContent = 'Recording...';
+                
+                initAudioVisualization();
+                updateWaveVisualization();
+
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                showError('Error accessing microphone. Please make sure you have granted microphone permissions.');
+            }
+        }
+
+        // Stop recording
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                
+                if (audioContext) {
+                    audioContext.close();
+                }
+                
+                clearInterval(recordingInterval);
+                
+                document.getElementById('recordBtn').classList.remove('recording');
+                document.getElementById('recordBtn').innerHTML = '<i class="fas fa-microphone"></i>';
+                document.getElementById('stopBtn').disabled = true;
+                document.getElementById('recordingStatus').textContent = 'Recording stopped. Click "Analyze" to process.';
+            }
+        }
+
+        // Start recording timer
+        function startRecordingTimer() {
+            recordingInterval = setInterval(() => {
+                const elapsed = Date.now() - recordingStartTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                document.getElementById('recordingTime').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Handle file upload
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                    showError('File size must be less than 10MB');
+                    return;
+                }
+                
+                window.uploadedAudioFile = file;
+                document.getElementById('analyzeUploadedBtn').disabled = false;
+                document.querySelector('.upload-text').textContent = `Selected: ${file.name}`;
+            }
+        }
+
+        // Analyze recorded audio
+        async function analyzeRecordedAudio() {
+            if (!window.recordedAudioBlob) {
+                showError('No recorded audio available');
+                return;
+            }
+            
+            try {
+                // Create a proper filename for the recorded audio
+                const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+                
+                // Determine the correct file extension based on the actual audio format
+                let extension = '.webm'; // Default
+                const mimeType = window.recordedAudioBlob.type;
+                
+                if (mimeType.includes('webm')) {
+                    extension = '.webm';
+                } else if (mimeType.includes('mp4')) {
+                    extension = '.mp4';
+                } else if (mimeType.includes('ogg')) {
+                    extension = '.ogg';
+                } else if (mimeType.includes('wav')) {
+                    extension = '.wav';
+                }
+                
+                const filename = `recorded_audio_${timestamp}${extension}`;
+                
+                // Create a File object from the blob with proper filename and type
+                const audioFile = new File([window.recordedAudioBlob], filename, {
+                    type: window.recordedAudioBlob.type
+                });
+                
+                console.log('Created audio file:', filename, 'with type:', audioFile.type);
+                
+                await analyzeAudio(audioFile, 'recorded');
+            } catch (error) {
+                console.error('Error analyzing recorded audio:', error);
+                showError('Error analyzing recorded audio. Please try again.');
+            }
+        }
+
+        // Analyze uploaded audio
+        async function analyzeUploadedAudio() {
+            if (!window.uploadedAudioFile) {
+                showError('No uploaded audio file available');
+                return;
+            }
+            
+            await analyzeAudio(window.uploadedAudioFile, 'uploaded');
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorSection = document.getElementById('errorSection');
+            const errorContent = document.getElementById('errorContent');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const resultsSection = document.getElementById('resultsSection');
+            
+            // Hide other sections
+            loadingSpinner.style.display = 'none';
+            resultsSection.style.display = 'none';
+            
+            // Show error
+            errorContent.innerHTML = `
+                <div class="error-item">
+                    <div class="error-label">Error Details</div>
+                    <div class="error-value">${message}</div>
+                </div>
+                <div class="error-item">
+                    <div class="error-label">Troubleshooting Tips</div>
+                    <div class="error-value">
+                        <ul style="margin: 0; padding-left: 1rem;">
+                            <li>Make sure your audio file is not corrupted</li>
+                            <li>Try recording in a quiet environment</li>
+                            <li>Speak clearly and at a normal volume</li>
+                            <li>Ensure your microphone is working properly</li>
+                            <li>Try using a different audio file format</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            errorSection.style.display = 'block';
+            errorSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hide all result sections
+        function hideAllSections() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+        }
+
+        // Main analysis function
+        async function analyzeAudio(audioData, type) {
+            hideAllSections();
+            
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContent = document.getElementById('resultsContent');
+            const errorSection = document.getElementById('errorSection');
+            const errorContent = document.getElementById('errorContent');
+            
+            // Show loading
+            loadingSpinner.style.display = 'block';
+
+            try {
+                const formData = new FormData();
+                formData.append('audio', audioData);
+
+                const response = await fetch('/predict-audio', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    // Display any error message
+                    throw new Error(data.error);
+                } else {
+                    // Display successful results
+                    displayResults(data);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError(error.message || 'An error occurred while analyzing your audio. Please try again.');
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Display results
+        function displayResults(data) {
+            hideAllSections();
+            
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContent = document.getElementById('resultsContent');
+
+            let html = '';
+
+            // Display WAV storage confirmation
+            if (data.wav_file_path) {
+                const fileName = data.wav_file_path.split('/').pop() || data.wav_file_path.split('\\').pop();
+                html += `
+                    <div class="result-item" style="border-left-color: #48bb78;">
+                        <div class="result-label" style="color: #48bb78;">
+                            <i class="fas fa-save"></i> Audio Stored Successfully
+                        </div>
+                        <div class="result-value">
+                            Your audio has been stored in WAV format as: <strong>${fileName}</strong>
+                         <br><small style="color: rgba(255, 255, 255, 0.7);">High quality stereo audio (44.1kHz, 320kbps)</small>
+                     </div>
+                 </div>
+             `;
+         }
+
+         // Display transcript if available
+         if (data.transcript) {
+             html += `
+                 <div class="result-item">
+                     <div class="result-label">
+                         <i class="fas fa-microphone"></i> Speech Transcript
+                     </div>
+                     <div class="result-value">"${data.transcript}"</div>
+                 </div>
+             `;
+         }
+
+         // Display individual model predictions
+         if (data.predictions) {
+             html += '<h3 style="color: white; margin-bottom: 1rem;">Individual Model Predictions:</h3>';
+             for (const [model, prediction] of Object.entries(data.predictions)) {
+                 html += `
+                     <div class="result-item">
+                         <div class="result-label">${model}:</div>
+                         <div class="result-value">${prediction}</div>
+                     </div>
+                 `;
+             }
+         }
+
+         // Display final result
+         if (data.final_result) {
+             html += `
+                 <div class="final-result">
+                     <strong>Final Assessment:</strong> ${data.final_result}
+                 </div>
+             `;
+         }
+
+         resultsContent.innerHTML = html;
+         resultsSection.style.display = 'block';
+         resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Check browser support for audio recording
+        function checkAudioSupport() {
+            const support = {
+                mediaRecorder: typeof MediaRecorder !== 'undefined',
+                getUserMedia: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+                webm: MediaRecorder.isTypeSupported('audio/webm;codecs=opus'),
+                mp4: MediaRecorder.isTypeSupported('audio/mp4'),
+                wav: false // MediaRecorder doesn't support WAV directly
+            };
+            
+            console.log('Audio recording support:', support);
+            
+            if (!support.mediaRecorder || !support.getUserMedia) {
+                showError('Your browser does not support audio recording. Please use a modern browser like Chrome, Firefox, or Safari.');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (checkAudioSupport()) {
+                initAudioVisualization();
+            }
+        });
+    </script>
+</body>
+</html>

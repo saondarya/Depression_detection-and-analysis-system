@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapeutic Mini-Games - Mind Garden</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .game-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Game Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        /* Breathing Exercise Styles */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: linear-gradient(45deg, #48bb78, #38a169);
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(0.8);
+            background: linear-gradient(45deg, #ed8936, #dd6b20);
+        }
+
+        .breathing-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .breathing-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .breathing-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Mindfulness Game Styles */
+        .mindfulness-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .focus-target {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 20px auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .focus-target:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .focus-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        /* Gratitude Journal Styles */
+        .gratitude-form {
+            margin: 20px 0;
+        }
+
+        .gratitude-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gratitude-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .gratitude-entries {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .gratitude-entry {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .gratitude-date {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        /* Stress Relief Styles */
+        .bubble-container {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(180deg, #87ceeb 0%, #98fb98 50%, #87ceeb 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(255, 255, 255, 0.6) 40%, 
+                rgba(255, 255, 255, 0.3) 70%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            z-index: 10;
+            min-width: 20px;
+            min-height: 20px;
+        }
+
+        .bubble::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 25%;
+            width: 20%;
+            height: 20%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .bubble:hover {
+            transform: scale(1.15);
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .bubble.popped {
+            animation: pop 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            pointer-events: none;
+        }
+
+        .bubble.popped::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(255, 255, 255, 0.4) 30%, 
+                transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: burst 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes pop {
+            0% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(1.3); 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: scale(0); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes burst {
+            0% { 
+                transform: translate(-50%, -50%) scale(0); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.5); 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(2.5); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg); 
+            }
+            25% { 
+                transform: translateY(-15px) translateX(5px) rotate(2deg); 
+            }
+            50% { 
+                transform: translateY(-25px) translateX(-3px) rotate(-1deg); 
+            }
+            75% { 
+                transform: translateY(-10px) translateX(8px) rotate(3deg); 
+            }
+        }
+
+        .game-stats {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-stats p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .new-game-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        .new-game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+            background: linear-gradient(45deg, #38a169, #2f855a);
+        }
+
+        .new-game-btn:active {
+            transform: translateY(0);
+        }
+
+        .puzzle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .puzzle-piece {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .puzzle-piece.correct {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .game-card {
+                padding: 2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .bubble-container {
+                height: 300px;
+                border-radius: 15px;
+            }
+
+            .bubble {
+                min-width: 20px;
+                min-height: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bubble-container {
+                height: 250px;
+            }
+
+            .bubble {
+                min-width: 18px;
+                min-height: 18px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .bubble-container {
+                height: 200px;
+            }
+
+            .bubble {
+                min-width: 15px;
+                min-height: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .main-container {
+                padding: 100px 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-brain"></i>
+                Mind Garden
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/therapeutic-game" class="active">Games</a></li>
+                <li><a href="/text-input">Text Analysis</a></li>
+                <li><a href="/audio-input">Audio Analysis</a></li>
+                <li><a href="/questionnaire">Assessment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <h1 class="page-title">🧘‍♀️ Therapeutic Mini-Games</h1>
+        <p class="page-subtitle">Interactive activities to improve your mental well-being and reduce stress</p>
+        
+        <div class="games-grid">
+            <!-- Breathing Exercise Card -->
+            <div class="game-card" onclick="openGame('breathing')">
+                <i class="fas fa-lungs game-icon"></i>
+                <h3 class="game-title">Breathing Exercises</h3>
+                <p class="game-description">
+                    Guided breathing with visual feedback to help you relax and reduce stress. 
+                    Follow the expanding and contracting circle for deep, calming breaths.
+                </p>
+            </div>
+            
+            <!-- Mindfulness Game Card -->
+            <div class="game-card" onclick="openGame('mindfulness')">
+                <i class="fas fa-bullseye game-icon"></i>
+                <h3 class="game-title">Mindfulness Focus</h3>
+                <p class="game-description">
+                    Improve your concentration and mindfulness by focusing on the target. 
+                    Click when it changes color to build your focus skills.
+                </p>
+            </div>
+            
+            <!-- Gratitude Journal Card -->
+            <div class="game-card" onclick="openGame('gratitude')">
+                <i class="fas fa-journal-whills game-icon"></i>
+                <h3 class="game-title">Gratitude Journal</h3>
+                <p class="game-description">
+                    Write down things you're grateful for each day. 
+                    Build a positive mindset by focusing on the good in your life.
+                </p>
+            </div>
+            
+            <!-- Stress Relief Card -->
+            <div class="game-card" onclick="openGame('stress-relief')">
+                <i class="fas fa-bubbles game-icon"></i>
+                <h3 class="game-title">Stress Relief</h3>
+                <p class="game-description">
+                    Pop bubbles and solve puzzles to release tension and anxiety. 
+                    Simple activities to help you unwind and relax.
+                </p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Breathing Exercise Modal -->
+    <div id="breathingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('breathingModal')">&times;</span>
+            <h2>🫁 Breathing Exercise</h2>
+            <p>Follow the circle's rhythm for deep, calming breaths. Inhale as it expands, exhale as it contracts.</p>
+            
+            <div class="breathing-circle" id="breathingCircle">
+                Ready to begin
+            </div>
+            
+            <div class="breathing-controls">
+                <button class="breathing-btn" onclick="startBreathing()">Start Breathing</button>
+                <button class="breathing-btn" onclick="stopBreathing()">Stop</button>
+                <button class="breathing-btn" onclick="resetBreathing()">Reset</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p><strong>Breathing Pattern:</strong> 4 seconds inhale, 4 seconds hold, 6 seconds exhale</p>
+                <p id="breathingStatus">Click "Start Breathing" to begin</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mindfulness Game Modal -->
+    <div id="mindfulnessModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('mindfulnessModal')">&times;</span>
+            <h2>🎯 Mindfulness Focus Game</h2>
+            <p>Click the circle when it changes color. This helps improve your focus and mindfulness.</p>
+            
+            <div class="mindfulness-container">
+                <div class="focus-target" id="focusTarget" onclick="checkFocus()">
+                    Focus
+                </div>
+                <div class="focus-score">
+                    Score: <span id="focusScore">0</span>
+                </div>
+                <div>
+                    <button class="breathing-btn" onclick="startMindfulness()">Start Game</button>
+                    <button class="breathing-btn" onclick="stopMindfulness()">Stop</button>
+                    <button class="breathing-btn" onclick="resetMindfulness()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gratitude Journal Modal -->
+    <div id="gratitudeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gratitudeModal')">&times;</span>
+            <h2>📝 Gratitude Journal</h2>
+            <p>Write down three things you're grateful for today. This practice helps build a positive mindset.</p>
+            
+            <div class="gratitude-form">
+                <textarea class="gratitude-input" id="gratitudeInput" 
+                    placeholder="Today I'm grateful for... (e.g., a warm cup of coffee, a kind message from a friend, beautiful weather)"></textarea>
+                <button class="breathing-btn" onclick="saveGratitude()">Save Entry</button>
+            </div>
+            
+            <div class="gratitude-entries" id="gratitudeEntries">
+                <!-- Entries will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stress Relief Modal -->
+    <div id="stressReliefModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('stressReliefModal')">&times;</span>
+            <h2>🫧 Stress Relief Games</h2>
+            
+            <div style="margin-bottom: 20px;">
+                <button class="breathing-btn" onclick="showBubbleGame()">Bubble Popping</button>
+                <button class="breathing-btn" onclick="showPuzzleGame()">Number Puzzle</button>
+            </div>
+            
+            <!-- Bubble Game -->
+            <div id="bubbleGame" style="display: none;">
+                <h3>Pop the Bubbles!</h3>
+                <p>Click on bubbles to pop them and release stress.</p>
+                <div class="bubble-container" id="bubbleContainer"></div>
+                <div class="game-stats">
+                    <p>Bubbles popped: <span id="bubbleCount">0</span></p>
+                    <button class="new-game-btn" onclick="createBubbles()">
+                        <i class="fas fa-redo"></i> New Game
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Puzzle Game -->
+            <div id="puzzleGame" style="display: none;">
+                <h3>Number Puzzle</h3>
+                <p>Click the numbers in order from 1 to 9 to solve the puzzle.</p>
+                <div class="puzzle-container" id="puzzleContainer"></div>
+                <div class="game-stats">
+                    <p>Next number: <span id="nextNumber">1</span></p>
+                    <p>Time: <span id="puzzleTime">0</span>s</p>
+                    <button class="new-game-btn" onclick="createPuzzle()">
+                        <i class="fas fa-redo"></i> New Puzzle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        let breathingInterval;
+        let breathingPhase = 'ready';
+        let mindfulnessInterval;
+        let mindfulnessActive = false;
+        let focusScore = 0;
+        let bubbleCount = 0;
+        let puzzleNumbers = [];
+        let currentPuzzleNumber = 1;
+        let puzzleStartTime;
+        let puzzleTimer;
+
+        // Modal functions
+        function openGame(gameType) {
+            let modalId;
+            if (gameType === 'stress-relief') {
+                modalId = 'stressReliefModal';
+            } else {
+                modalId = gameType + 'Modal';
+            }
+            console.log('Opening game:', gameType, 'Modal ID:', modalId);
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'block';
+                console.log('Modal opened successfully');
+            } else {
+                console.error('Modal not found:', modalId);
+            }
+            
+            // Load saved data for specific games
+            if (gameType === 'gratitude') {
+                loadGratitudeEntries();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            
+            // Stop any active games
+            if (modalId === 'breathingModal') {
+                stopBreathing();
+            } else if (modalId === 'mindfulnessModal') {
+                stopMindfulness();
+            } else if (modalId === 'stressReliefModal') {
+                stopStressReliefGames();
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Breathing Exercise Functions
+        function startBreathing() {
+            const circle = document.getElementById('breathingCircle');
+            const status = document.getElementById('breathingStatus');
+            
+            breathingPhase = 'inhale';
+            circle.textContent = 'Inhale';
+            circle.className = 'breathing-circle inhale';
+            status.textContent = 'Inhale deeply...';
+            
+            breathingInterval = setInterval(() => {
+                if (breathingPhase === 'inhale') {
+                    breathingPhase = 'hold';
+                    circle.textContent = 'Hold';
+                    circle.className = 'breathing-circle';
+                    status.textContent = 'Hold your breath...';
+                } else if (breathingPhase === 'hold') {
+                    breathingPhase = 'exhale';
+                    circle.textContent = 'Exhale';
+                    circle.className = 'breathing-circle exhale';
+                    status.textContent = 'Exhale slowly...';
+                } else {
+                    breathingPhase = 'inhale';
+                    circle.textContent = 'Inhale';
+                    circle.className = 'breathing-circle inhale';
+                    status.textContent = 'Inhale deeply...';
+                }
+            }, 4000); // 4 seconds per phase
+        }
+
+        function stopBreathing() {
+            clearInterval(breathingInterval);
+            const circle = document.getElementById('breathingCircle');
+            const status = document.getElementById('breathingStatus');
+            
+            circle.textContent = 'Paused';
+            circle.className = 'breathing-circle';
+            status.textContent = 'Breathing paused. Click "Start Breathing" to continue.';
+        }
+
+        function resetBreathing() {
+            stopBreathing();
+            const circle = document.getElementById('breathingCircle');
+            const status = document.getElementById('breathingStatus');
+            
+            circle.textContent = 'Ready to begin';
+            circle.className = 'breathing-circle';
+            status.textContent = 'Click "Start Breathing" to begin';
+            breathingPhase = 'ready';
+        }
+
+        // Mindfulness Game Functions
+        function startMindfulness() {
+            mindfulnessActive = true;
+            focusScore = 0;
+            document.getElementById('focusScore').textContent = focusScore;
+            
+            mindfulnessInterval = setInterval(() => {
+                if (mindfulnessActive) {
+                    const target = document.getElementById('focusTarget');
+                    const colors = ['#667eea', '#48bb78', '#ed8936', '#e53e3e', '#9f7aea'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    target.style.background = `linear-gradient(45deg, ${randomColor}, ${randomColor}dd)`;
+                    target.style.transform = 'scale(1.1)';
+                    
+                    setTimeout(() => {
+                        if (mindfulnessActive) {
+                            target.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                            target.style.transform = 'scale(1)';
+                        }
+                    }, 2000);
+                }
+            }, 3000);
+        }
+
+        function stopMindfulness() {
+            mindfulnessActive = false;
+            clearInterval(mindfulnessInterval);
+            const target = document.getElementById('focusTarget');
+            target.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+            target.style.transform = 'scale(1)';
+        }
+
+        function resetMindfulness() {
+            stopMindfulness();
+            focusScore = 0;
+            document.getElementById('focusScore').textContent = focusScore;
+        }
+
+        function checkFocus() {
+            if (mindfulnessActive) {
+                const target = document.getElementById('focusTarget');
+                const currentBg = target.style.background;
+                
+                if (currentBg && currentBg !== 'linear-gradient(45deg, #667eea, #764ba2)') {
+                    focusScore++;
+                    document.getElementById('focusScore').textContent = focusScore;
+                    target.style.background = 'linear-gradient(45deg, #48bb78, #38a169)';
+                    setTimeout(() => {
+                        if (mindfulnessActive) {
+                            target.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        // Gratitude Journal Functions
+        function saveGratitude() {
+            const input = document.getElementById('gratitudeInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                const entry = {
+                    text: text,
+                    date: new Date().toLocaleDateString(),
+                    timestamp: Date.now()
+                };
+                
+                let entries = JSON.parse(localStorage.getItem('gratitudeEntries') || '[]');
+                entries.unshift(entry);
+                
+                // Keep only last 50 entries
+                if (entries.length > 50) {
+                    entries = entries.slice(0, 50);
+                }
+                
+                localStorage.setItem('gratitudeEntries', JSON.stringify(entries));
+                input.value = '';
+                loadGratitudeEntries();
+            }
+        }
+
+        function loadGratitudeEntries() {
+            const entries = JSON.parse(localStorage.getItem('gratitudeEntries') || '[]');
+            const container = document.getElementById('gratitudeEntries');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096;">No entries yet. Start your gratitude journey today!</p>';
+                return;
+            }
+            
+            container.innerHTML = entries.map(entry => `
+                <div class="gratitude-entry">
+                    <div class="gratitude-date">${entry.date}</div>
+                    <div>${entry.text}</div>
+                </div>
+            `).join('');
+        }
+
+        // Stress Relief Functions
+        function showBubbleGame() {
+            console.log('Showing bubble game...');
+            const bubbleGame = document.getElementById('bubbleGame');
+            const puzzleGame = document.getElementById('puzzleGame');
+            
+            if (bubbleGame) {
+                bubbleGame.style.display = 'block';
+                console.log('Bubble game container shown');
+            } else {
+                console.error('Bubble game container not found!');
+            }
+            
+            if (puzzleGame) {
+                puzzleGame.style.display = 'none';
+            }
+            
+            // Small delay to ensure the container is visible before creating bubbles
+            setTimeout(() => {
+                createBubbles();
+            }, 50);
+        }
+
+        function showPuzzleGame() {
+            console.log('Showing puzzle game...');
+            document.getElementById('bubbleGame').style.display = 'none';
+            document.getElementById('puzzleGame').style.display = 'block';
+            createPuzzle();
+        }
+
+        function createBubbles() {
+            console.log('Creating bubbles...');
+            const container = document.getElementById('bubbleContainer');
+            if (!container) {
+                console.error('Bubble container not found!');
+                return;
+            }
+            
+            // Clear container and reset count
+            container.innerHTML = '';
+            bubbleCount = 0;
+            document.getElementById('bubbleCount').textContent = bubbleCount;
+            
+            // Small delay to ensure container is properly rendered
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                console.log('Container dimensions:', containerRect.width, 'x', containerRect.height);
+                
+                // Create more bubbles for better responsiveness
+                const numBubbles = 20;
+                
+                for (let i = 0; i < numBubbles; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    
+                    // Simple positioning as fallback
+                    const size = Math.random() * 40 + 25; // 25-65px
+                    const left = Math.random() * 80 + 10; // 10-90%
+                    const top = Math.random() * 80 + 10;  // 10-90%
+                    
+                    bubble.style.left = left + '%';
+                    bubble.style.top = top + '%';
+                    bubble.style.width = size + 'px';
+                    bubble.style.height = size + 'px';
+                    bubble.style.animationDelay = Math.random() * 3 + 's';
+                    bubble.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    
+                    // Add touch support for mobile
+                    bubble.addEventListener('click', handleBubbleClick);
+                    bubble.addEventListener('touchstart', handleBubbleClick, { passive: true });
+                    
+                    container.appendChild(bubble);
+                    console.log('Bubble created at:', left + '%, ' + top + '% with size:', size + 'px');
+                }
+                console.log('Bubbles created successfully!');
+            }, 100);
+        }
+
+        function handleBubbleClick(event) {
+            event.preventDefault();
+            const bubble = event.target;
+            
+            if (bubble.classList.contains('popped')) return;
+            
+            console.log('Bubble clicked!');
+            bubble.classList.add('popped');
+            bubbleCount++;
+            document.getElementById('bubbleCount').textContent = bubbleCount;
+            
+            // Add sound effect (optional)
+            playPopSound();
+            
+            // Create particle effect
+            createParticleEffect(bubble);
+            
+            setTimeout(() => {
+                bubble.remove();
+            }, 600);
+        }
+
+        function playPopSound() {
+            // Create a simple pop sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function createParticleEffect(bubble) {
+            const rect = bubble.getBoundingClientRect();
+            const container = document.getElementById('bubbleContainer');
+            
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.left = rect.left + rect.width / 2 + 'px';
+                particle.style.top = rect.top + rect.height / 2 + 'px';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.background = 'rgba(255, 255, 255, 0.8)';
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                
+                const angle = (i / 8) * Math.PI * 2;
+                const velocity = 50 + Math.random() * 50;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                container.appendChild(particle);
+                
+                let opacity = 1;
+                let scale = 1;
+                const startTime = Date.now();
+                
+                function animateParticle() {
+                    const elapsed = Date.now() - startTime;
+                    const progress = elapsed / 500; // 500ms duration
+                    
+                    if (progress >= 1) {
+                        particle.remove();
+                        return;
+                    }
+                    
+                    opacity = 1 - progress;
+                    scale = 1 + progress;
+                    
+                    particle.style.transform = `translate(${vx * progress}px, ${vy * progress}px) scale(${scale})`;
+                    particle.style.opacity = opacity;
+                    
+                    requestAnimationFrame(animateParticle);
+                }
+                
+                requestAnimationFrame(animateParticle);
+            }
+        }
+
+        function createPuzzle() {
+            console.log('Creating puzzle...');
+            const container = document.getElementById('puzzleContainer');
+            if (!container) {
+                console.error('Puzzle container not found!');
+                return;
+            }
+            container.innerHTML = '';
+            currentPuzzleNumber = 1;
+            puzzleNumbers = [];
+            
+            // Create shuffled numbers 1-9
+            for (let i = 1; i <= 9; i++) {
+                puzzleNumbers.push(i);
+            }
+            
+            // Shuffle array
+            for (let i = puzzleNumbers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [puzzleNumbers[i], puzzleNumbers[j]] = [puzzleNumbers[j], puzzleNumbers[i]];
+            }
+            
+            puzzleNumbers.forEach((num, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.textContent = num;
+                piece.dataset.number = num;
+                
+                piece.addEventListener('click', () => {
+                    console.log('Puzzle piece clicked:', num, 'Current number:', currentPuzzleNumber);
+                    if (parseInt(piece.dataset.number) === currentPuzzleNumber) {
+                        piece.classList.add('correct');
+                        currentPuzzleNumber++;
+                        document.getElementById('nextNumber').textContent = currentPuzzleNumber;
+                        
+                        if (currentPuzzleNumber > 9) {
+                            const time = Math.floor((Date.now() - puzzleStartTime) / 1000);
+                            document.getElementById('puzzleTime').textContent = time;
+                            setTimeout(() => {
+                                alert(`Puzzle completed in ${time} seconds! Great job!`);
+                                createPuzzle();
+                            }, 500);
+                        }
+                    }
+                });
+                
+                container.appendChild(piece);
+            });
+            
+            puzzleStartTime = Date.now();
+            document.getElementById('nextNumber').textContent = currentPuzzleNumber;
+            document.getElementById('puzzleTime').textContent = '0';
+            console.log('Puzzle created successfully!');
+        }
+
+        function stopStressReliefGames() {
+            // Stop any active timers or intervals
+            if (puzzleTimer) {
+                clearInterval(puzzleTimer);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Therapeutic games loaded successfully!');
+        });
+    </script>
+</body>
+</html> 
